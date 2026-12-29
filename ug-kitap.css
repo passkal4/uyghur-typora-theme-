@@ -1,0 +1,813 @@
+/*
+  UG Kitap (ئۇيغۇر كىتابى) - A book-inspired light theme for Uyghur
+  Typora theme name: Ug Kitap
+
+  Design direction: a warm vellum page resting on a quiet linen desk.
+  Deep lapis ink, madder-red rubrication, antique brass hairlines and a
+  clothbound dark sidebar. Shared fonts, RTL components and base layout
+  are inherited from ug-night.css without modifying either existing theme.
+*/
+
+@import url("./ug-night.css");
+
+:root {
+  color-scheme: light;
+
+  /* Reading-room surfaces */
+  --ug-desk: #e9e2d4;
+  --ug-page: #fbf8f1;
+  --ug-page-soft: #f6f1e7;
+  --ug-bg: var(--ug-desk);
+  --ug-bg-elevated: #fffdf8;
+  --ug-surface: #f2ece0;
+  --ug-surface-2: #e9e0cf;
+  --ug-border: #d7cbb6;
+  --ug-border-strong: #b5a382;
+  --ug-window-border: #c9bca4;
+
+  /* Ink and brass */
+  --ug-text: #28251f;
+  --ug-text-soft: #484239;
+  --ug-muted: #736b5d;
+  --ug-faint: #9d9280;
+  --ug-rule: #d8cbb6;
+  --ug-rule-soft: rgba(104, 83, 54, 0.14);
+  --ug-brass: #a5793d;
+  --ug-brass-strong: #805a29;
+  --ug-brass-soft: rgba(165, 121, 61, 0.14);
+
+  /* Deep lapis primary, madder-red emphasis */
+  --ug-accent: #285a78;
+  --ug-accent-strong: #1a425c;
+  --ug-accent-contrast: #fbf8f1;
+  --ug-accent-soft: rgba(40, 90, 120, 0.10);
+  --ug-emphasis: #944936;
+  --ug-teal: #2f635b;
+  --ug-teal-soft: rgba(47, 99, 91, 0.10);
+  --ug-pomegranate: #a63c42;
+  --ug-pomegranate-soft: rgba(166, 60, 66, 0.10);
+  --ug-mark: rgba(196, 157, 82, 0.28);
+  --ug-mark-text: #30240f;
+  --ug-selection-bg: #c9dce6;
+  --ug-selection-text: #1f2d38;
+  --ug-selection-soft: rgba(40, 90, 120, 0.17);
+  --ug-check: #fbf8f1;
+
+  /* Shared structural tokens */
+  --ug-quote-bg: linear-gradient(to left, rgba(40, 90, 120, 0.075), rgba(40, 90, 120, 0.015) 72%, transparent);
+  --ug-quote-border: #a5793d;
+  --ug-quote-text: #4b453b;
+  --ug-quote-radius: 0 3px 3px 0;
+  --ug-table-header-bg: rgba(40, 90, 120, 0.075);
+  --ug-table-header-text: #1e3d52;
+  --ug-table-stripe: rgba(99, 81, 56, 0.035);
+  --ug-table-hover: rgba(40, 90, 120, 0.06);
+  --ug-table-border: #d8ccb8;
+  --ug-table-radius: 0;
+
+  /* Clothbound sidebar */
+  --ug-sidebar-bg: #202628;
+  --ug-sidebar-active: #171c1e;
+  --ug-sidebar-hover: #2a3234;
+  --ug-sidebar-border: #343d3f;
+  --ug-sidebar-text: #f0e9dc;
+  --ug-sidebar-muted: #aba494;
+  --ug-sidebar-accent: #d4b177;
+
+  /* Letterpress code palette */
+  --ug-code-bg: #f3ede2;
+  --ug-code-inline-bg: #efe7d9;
+  --ug-code-border: #d8cab3;
+  --ug-code-text: #2d2a24;
+  --ug-code-inline-text: #8e4331;
+  --ug-code-comment: #827764;
+  --ug-code-keyword: #8c3d2e;
+  --ug-code-string: #3f6447;
+  --ug-code-number: #6d4b7c;
+  --ug-code-function: #245c78;
+  --ug-code-property: #2c5c70;
+  --ug-code-variable: #2d2a24;
+  --ug-code-tag: #91413c;
+  --ug-code-attr: #48663e;
+  --ug-code-operator: #8c3d2e;
+
+  /* Elevation */
+  --ug-shadow: 0 18px 52px rgba(49, 38, 21, 0.14), 0 3px 10px rgba(49, 38, 21, 0.07);
+  --ug-shadow-soft: 0 6px 18px rgba(49, 38, 21, 0.10);
+
+  /* Typography: Kitab for reading, Basma for true bold, Kufi for titles */
+  --ug-font-body: "ALKATIP Kitab", "ALKATIP Basma", var(--ug-font-alkatip-stack), "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ug-font-heading: "ALKATIP Basma", "ALKATIP Basma Tom", var(--ug-font-alkatip-stack), "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ug-font-display: "ALKATIP Kufi", "ALKATIP Basma", var(--ug-font-alkatip-stack), "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ug-font-quote: "ALKATIP Kitab", "ALKATIP Osmaniy", "ALKATIP Basma", var(--ug-font-alkatip-stack), "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ug-font-ui: "ALKATIP UI", "ALKATIP Basma", "ALKATIP Kitab", var(--ug-font-alkatip-stack), "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  /* Typora shell */
+  --bg-color: var(--ug-desk);
+  --text-color: var(--ug-text);
+  --link-color: var(--ug-accent);
+  --primary-color: var(--ug-accent);
+  --primary-btn-border-color: var(--ug-accent);
+  --primary-btn-text-color: var(--ug-accent-contrast);
+  --active-file-border-color: var(--ug-sidebar-accent);
+  --megamenu-bg-color: var(--ug-page);
+  --megamenu-item-hover-bg-color: var(--ug-surface);
+  --megamenu-item-hover-text-color: var(--ug-text);
+  --control-text-hover-color: var(--ug-accent-strong);
+}
+
+/* ==========================================================================
+   DESK AND PAGE
+   ========================================================================== */
+
+html {
+  background-color: var(--ug-desk);
+}
+
+body {
+  font-family: var(--ug-font-body);
+  font-size: 17.5px;
+  line-height: 2.02;
+  color: var(--ug-text);
+  background-color: var(--ug-desk);
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent 44%),
+    radial-gradient(rgba(62, 50, 32, 0.03) 0.55px, transparent 0.65px);
+  background-size: auto, 6px 6px;
+  background-attachment: fixed;
+}
+
+#write {
+  position: relative;
+  box-sizing: border-box;
+  width: 88%;
+  max-width: 800px;
+  margin: 28px auto 56px;
+  padding: 48px 60px 68px;
+  font-family: var(--ug-font-body);
+  font-size: 17.5px;
+  line-height: 2.02;
+  color: var(--ug-text);
+  background-color: var(--ug-page);
+  background-image: linear-gradient(
+    to left,
+    rgba(114, 91, 57, 0.035),
+    transparent 13%,
+    transparent 87%,
+    rgba(114, 91, 57, 0.035)
+  );
+  border: 1px solid rgba(103, 86, 60, 0.16);
+  border-radius: 2px;
+  box-shadow: var(--ug-shadow);
+  caret-color: var(--ug-accent);
+}
+
+#write p {
+  margin: 0.78em 0;
+}
+
+#write > p:first-of-type {
+  margin-top: 0.2em;
+}
+
+/* Keep real bold instead of synthesizing a heavy weight on Kitab */
+#write strong,
+#write b {
+  font-family: var(--ug-font-heading);
+  font-weight: 700;
+  color: #1d3343;
+}
+
+#write em,
+#write i {
+  font-style: normal;
+  color: var(--ug-emphasis);
+}
+
+#write mark {
+  padding: 0.06em 0.3em;
+  color: var(--ug-mark-text);
+  background: var(--ug-mark);
+  border-radius: 2px;
+}
+
+#write a {
+  color: var(--ug-accent);
+  text-decoration-color: rgba(40, 90, 120, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+
+#write a:hover {
+  color: var(--ug-accent-strong);
+  text-decoration-color: var(--ug-brass);
+}
+
+/* ==========================================================================
+   BOOK TYPOGRAPHY
+   ========================================================================== */
+
+/* Replace editor gutter labels with a quiet title-page ornament */
+#write h2::before,
+#write h3::before,
+#write h4::before,
+#write h5::before,
+#write h6::before {
+  display: none;
+}
+
+#write h1 {
+  position: relative;
+  margin: 0.72em 0 1.65em;
+  padding: 0.08em 0 1.18em;
+  font-family: var(--ug-font-display);
+  font-size: 2.3rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #203746;
+  text-align: center;
+  border-bottom: 0;
+}
+
+#write h1::before {
+  content: "";
+  position: absolute;
+  right: auto;
+  bottom: calc(0.44em - 3px);
+  left: 50%;
+  z-index: 1;
+  display: block;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  float: none;
+  font-size: inherit;
+  line-height: 1;
+  color: transparent;
+  background: var(--ug-page);
+  border: 1px solid var(--ug-brass);
+  border-radius: 0;
+  opacity: 1;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+#write h1::after {
+  content: "";
+  position: absolute;
+  right: auto;
+  bottom: 0.44em;
+  left: 50%;
+  width: 108px;
+  height: 1px;
+  background: linear-gradient(
+    to left,
+    transparent,
+    var(--ug-brass) 20%,
+    var(--ug-brass) 80%,
+    transparent
+  );
+  transform: translateX(-50%);
+}
+
+#write h2 {
+  margin: 1.8em 0 0.72em;
+  padding: 0 0 0.38em;
+  font-family: var(--ug-font-heading);
+  font-size: 1.52rem;
+  font-weight: 700;
+  line-height: 1.65;
+  color: #203746;
+  border-bottom: 1px solid var(--ug-rule);
+}
+
+#write h2::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  width: 46px;
+  height: 2px;
+  background: var(--ug-brass);
+  border-radius: 1px;
+}
+
+#write h3 {
+  margin: 1.38em 0 0.42em;
+  font-size: 1.27rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: #274b60;
+}
+
+#write h4 {
+  margin: 1.16em 0 0.32em;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #302c24;
+}
+
+#write h5 {
+  margin: 1em 0 0.24em;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ug-brass-strong);
+}
+
+#write h6 {
+  margin: 0.9em 0 0.2em;
+  font-family: var(--ug-font-heading);
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--ug-muted);
+}
+
+/* ==========================================================================
+   LISTS AND QUOTES
+   ========================================================================== */
+
+#write ul,
+#write ol {
+  margin: 0.72em 0;
+  padding-right: 1.85em;
+}
+
+#write li {
+  margin: 0.27em 0;
+}
+
+#write li::marker {
+  color: var(--ug-brass);
+  font-family: var(--ug-font-ui);
+  font-weight: 700;
+}
+
+#write ol > li::marker {
+  color: var(--ug-accent);
+  font-family: var(--ug-font-heading);
+}
+
+#write .md-task-list-item > input {
+  background: var(--ug-page);
+  border: 1.5px solid var(--ug-border-strong);
+  border-radius: 2px;
+}
+
+#write .md-task-list-item > input:hover,
+#write .md-task-list-item > input:focus-visible {
+  border-color: var(--ug-accent);
+  box-shadow: 0 0 0 3px var(--ug-accent-soft);
+}
+
+#write .md-task-list-item > input:checked,
+#write .md-task-list-item > input[checked] {
+  background: var(--ug-accent);
+  border-color: var(--ug-accent);
+}
+
+#write blockquote {
+  margin: 1.55em 0;
+  padding: 1em 1.35em 1em 1.1em;
+  font-family: var(--ug-font-quote);
+  font-size: 1.05em;
+  line-height: 2.05;
+  color: var(--ug-quote-text);
+  background: var(--ug-quote-bg);
+  border: 0;
+  border-right: 2px solid var(--ug-quote-border);
+  border-radius: var(--ug-quote-radius);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.35);
+}
+
+#write blockquote em,
+#write blockquote i {
+  color: var(--ug-emphasis);
+}
+
+/* ==========================================================================
+   CODE AND PLATES
+   ========================================================================== */
+
+#write code {
+  padding: 0.06em 0.36em;
+  font-size: 0.86em;
+  color: var(--ug-code-inline-text);
+  background-color: var(--ug-code-inline-bg);
+  border: 1px solid var(--ug-code-border);
+  border-radius: 3px;
+}
+
+#write kbd {
+  color: var(--ug-text);
+  background: var(--ug-page-soft);
+  border: 1px solid var(--ug-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}
+
+#write .md-fences {
+  margin: 1.35em 0;
+  padding: 1rem 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: var(--ug-code-text);
+  background-color: var(--ug-code-bg);
+  border: 1px solid var(--ug-code-border);
+  border-left: 3px solid var(--ug-accent);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+#write .md-fences .CodeMirror,
+#write .md-fences .cm-s-inner {
+  line-height: 1.72;
+}
+
+#write .md-diagram {
+  padding: 1.1rem;
+  background: var(--ug-page-soft);
+  border: 1px solid var(--ug-rule);
+  border-radius: 4px;
+  box-shadow: var(--ug-shadow-soft);
+}
+
+/* ==========================================================================
+   TABLES: CLASSIC RULED LEDGER
+   ========================================================================== */
+
+#write table {
+  margin: 1.45em 0;
+  font-family: var(--ug-font-ui);
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--ug-accent);
+  border-bottom: 2px solid var(--ug-accent);
+  border-radius: 0;
+  overflow: visible;
+}
+
+#write th,
+#write td {
+  padding: 0.64em 0.84em;
+  border-bottom: 1px solid var(--ug-table-border);
+}
+
+#write th + th,
+#write td + td {
+  border-right: 1px solid var(--ug-table-border);
+}
+
+#write th {
+  color: var(--ug-table-header-text);
+  background: var(--ug-table-header-bg);
+  border-bottom: 1px solid var(--ug-border-strong);
+}
+
+#write tbody tr:nth-child(even) {
+  background: var(--ug-table-stripe);
+}
+
+#write tbody tr:hover {
+  background: var(--ug-table-hover);
+}
+
+#write tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ==========================================================================
+   CONTENTS, NOTES AND MEDIA
+   ========================================================================== */
+
+#write .md-toc {
+  margin: 1.7em 0;
+  padding: 1em 1.25em;
+  background: rgba(40, 90, 120, 0.035);
+  border-top: 1px solid var(--ug-rule);
+  border-bottom: 1px solid var(--ug-rule);
+}
+
+#write span.md-toc-item {
+  font-family: var(--ug-font-ui);
+  color: #345a70;
+}
+
+#write span.md-toc-h1 {
+  font-family: var(--ug-font-display);
+  color: var(--ug-accent-strong);
+}
+
+#write sup.md-footnote {
+  padding: 0 0.15em;
+  font-family: var(--ug-font-heading);
+  font-size: 0.72em;
+  font-weight: 700;
+  color: var(--ug-accent-strong);
+  background: transparent;
+  border: 0;
+}
+
+#write .md-def-name {
+  color: var(--ug-accent-strong);
+}
+
+#write img {
+  border: 1px solid var(--ug-rule);
+  border-radius: 2px;
+  box-shadow: 0 4px 14px rgba(49, 38, 21, 0.10);
+}
+
+#write figcaption {
+  color: var(--ug-muted);
+  font-family: var(--ug-font-quote);
+}
+
+#write pre.md-meta-block {
+  padding: 0.85rem 1rem;
+  color: var(--ug-muted);
+  background: rgba(40, 90, 120, 0.035);
+  border: 1px solid var(--ug-rule);
+  border-left: 3px solid var(--ug-brass);
+  border-radius: 3px;
+}
+
+#write hr {
+  position: relative;
+  height: 1px;
+  margin: 2.25em 0;
+  overflow: visible;
+  background: linear-gradient(
+    to left,
+    transparent,
+    var(--ug-rule) 20%,
+    var(--ug-rule) 80%,
+    transparent
+  );
+  border: 0;
+}
+
+#write hr::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--ug-brass);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--ug-page);
+  transform: translate(-50%, -50%);
+}
+
+/* ==========================================================================
+   TYPORA SHELL
+   ========================================================================== */
+
+#typora-sidebar {
+  background: var(--ug-sidebar-bg);
+  border-right: 1px solid var(--ug-sidebar-border);
+}
+
+#typora-sidebar .sidebar-tabs {
+  border-bottom-color: var(--ug-sidebar-border);
+}
+
+#typora-sidebar .file-list-item-file-name {
+  font-family: var(--ug-font-heading);
+}
+
+.file-tree-node.file-library-file-node.active .file-node-background,
+.file-list-item.file-library-node.active {
+  border-right-width: 3px;
+}
+
+#typora-sidebar input[type="text"],
+#typora-sidebar input[type="search"],
+#file-library-search-input,
+input.file-list-item-file-name,
+input.file-tree-rename-input {
+  background: var(--ug-sidebar-active);
+  border-color: var(--ug-sidebar-border);
+  border-radius: 4px;
+}
+
+#typora-sidebar input:focus {
+  border-color: var(--ug-sidebar-accent);
+  box-shadow: 0 0 0 2px rgba(212, 177, 119, 0.18);
+}
+
+footer.ty-footer {
+  background: var(--ug-desk);
+  border-top-color: var(--ug-window-border);
+}
+
+#megamenu-content h1,
+#megamenu-content h2,
+#megamenu-content h3 {
+  color: var(--ug-accent-strong);
+}
+
+.theme-preview-div {
+  border-radius: 3px;
+}
+
+.theme-preview-div:hover {
+  border-color: var(--ug-border-strong);
+}
+
+.theme-preview-div.active,
+.theme-preview-div.active:hover {
+  border-color: var(--ug-accent);
+}
+
+#write .md-table-edit {
+  background: var(--ug-page);
+  border-color: var(--ug-border);
+  border-radius: 4px;
+  box-shadow: var(--ug-shadow-soft);
+}
+
+/* Source mode shares the page paper rather than the outer desk */
+.cm-s-typora-default .CodeMirror {
+  background: var(--ug-page);
+  color: var(--ug-text);
+}
+
+.cm-s-typora-default .CodeMirror-gutters {
+  background: var(--ug-page);
+  border-right-color: var(--ug-rule);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media screen and (max-width: 700px) {
+  body,
+  #write {
+    font-size: 16.75px;
+  }
+
+  #write {
+    box-sizing: border-box;
+    width: calc(100% - 16px);
+    max-width: none;
+    margin: 8px auto 24px;
+    padding: 26px 20px 42px;
+  }
+
+  #write h1 {
+    font-size: 1.9rem;
+  }
+
+  #write h2 {
+    font-size: 1.38rem;
+  }
+
+  #write h3 {
+    font-size: 1.18rem;
+  }
+
+  #write blockquote {
+    padding: 0.8em 0.95em 0.8em 0.8em;
+  }
+
+  #write .md-fences {
+    padding: 0.85rem 0.8rem;
+    font-size: 0.84rem;
+  }
+
+  #write table {
+    font-size: 0.86rem;
+  }
+
+  #write th,
+  #write td {
+    padding: 0.48em 0.56em;
+  }
+
+  #write .md-toc {
+    padding: 0.85em 0.95em;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  body,
+  #write {
+    font-size: 16.5px;
+  }
+
+  #write {
+    width: calc(100% - 12px);
+    padding: 22px 16px 36px;
+  }
+
+  #write h1 {
+    font-size: 1.68rem;
+  }
+
+  #write h2 {
+    font-size: 1.28rem;
+  }
+}
+
+/* ==========================================================================
+   PRINT / PDF
+   ========================================================================== */
+
+@page {
+  size: auto;
+  margin: 18mm 17mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light !important;
+    --ug-desk: #ffffff !important;
+    --ug-page: #ffffff !important;
+    --ug-page-soft: #f8f5ee !important;
+    --ug-bg: #ffffff !important;
+    --ug-bg-elevated: #ffffff !important;
+    --ug-surface: #f2ece0 !important;
+    --ug-surface-2: #e9e0cf !important;
+    --ug-border: #cfc2ad !important;
+    --ug-border-strong: #a99677 !important;
+    --ug-window-border: #cfc2ad !important;
+    --ug-text: #24211c !important;
+    --ug-text-soft: #484238 !important;
+    --ug-muted: #6c6458 !important;
+    --ug-faint: #958a78 !important;
+    --ug-rule: #d4c8b4 !important;
+    --ug-accent: #244f69 !important;
+    --ug-accent-strong: #173950 !important;
+    --ug-accent-contrast: #ffffff !important;
+    --ug-accent-soft: #e7eff4 !important;
+    --ug-emphasis: #8c3f2f !important;
+    --ug-teal: #2f635b !important;
+    --ug-teal-soft: #e7efec !important;
+    --ug-pomegranate: #973b40 !important;
+    --ug-pomegranate-soft: #f5e7e6 !important;
+    --ug-mark: #ead9b5 !important;
+    --ug-mark-text: #30240f !important;
+    --ug-selection-bg: #c9dce6 !important;
+    --ug-selection-text: #1f2d38 !important;
+    --ug-selection-soft: #c9dce6 !important;
+    --ug-check: #ffffff !important;
+    --ug-quote-bg: #f5f0e6 !important;
+    --ug-quote-border: #9b753c !important;
+    --ug-quote-text: #484238 !important;
+    --ug-quote-radius: 0 3px 3px 0 !important;
+    --ug-table-header-bg: #edf2f5 !important;
+    --ug-table-header-text: #1c3c50 !important;
+    --ug-table-stripe: #f9f6f0 !important;
+    --ug-table-hover: #f9f6f0 !important;
+    --ug-table-border: #cfc2ad !important;
+    --ug-table-radius: 0 !important;
+    --ug-code-bg: #f6f2ea !important;
+    --ug-code-inline-bg: #f0e9dd !important;
+    --ug-code-border: #d2c6b2 !important;
+    --ug-code-text: #24211c !important;
+    --ug-code-inline-text: #8c3f2f !important;
+    --ug-code-comment: #6c6458 !important;
+    --ug-code-keyword: #8c3f2f !important;
+    --ug-code-string: #3f6447 !important;
+    --ug-code-number: #6d4b7c !important;
+    --ug-code-function: #245c78 !important;
+    --ug-code-property: #2c5c70 !important;
+    --ug-code-variable: #24211c !important;
+    --ug-code-tag: #91413c !important;
+    --ug-code-attr: #48663e !important;
+    --ug-code-operator: #8c3f2f !important;
+    --ug-shadow: none !important;
+    --ug-shadow-soft: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  #write {
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #write h1::before {
+    display: none !important;
+  }
+
+  #write blockquote {
+    background: var(--ug-quote-bg) !important;
+  }
+
+  #write .md-fences {
+    border-left: 3px solid var(--ug-accent) !important;
+  }
+
+  #write img {
+    box-shadow: none !important;
+  }
+}

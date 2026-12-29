@@ -1,0 +1,217 @@
+/*
+  UG (ئۇيغۇر) - Day
+  Typora RTL theme for Uyghur
+  Loads the shared layout, @font-face rules and components from ug-night.css,
+  then restores the original warm-paper palette: deep saffron, jade and
+  an espresso-dark sidebar.
+*/
+
+@import url("./ug-night.css");
+
+:root {
+  color-scheme: light;
+
+  /* Core surfaces */
+  --ug-bg: #faf6ee;
+  --ug-bg-elevated: #fffdf8;
+  --ug-surface: #f2e9da;
+  --ug-surface-2: #e8dcc7;
+  --ug-border: #d8cbb3;
+  --ug-border-strong: #bca989;
+  --ug-window-border: #d1c3aa;
+
+  /* Text */
+  --ug-text: #2f2a24;
+  --ug-text-soft: #5a5044;
+  --ug-muted: #817563;
+  --ug-faint: #ad9e86;
+
+  /* Accents: saffron, jade and pomegranate */
+  --ug-accent: #9d620e;
+  --ug-accent-strong: #7c4a06;
+  --ug-accent-contrast: #fffaf0;
+  --ug-accent-soft: rgba(157, 98, 14, 0.12);
+  --ug-emphasis: #0d6e69;
+  --ug-teal: #0d6e69;
+  --ug-teal-soft: rgba(13, 110, 105, 0.11);
+  --ug-pomegranate: #b13a45;
+  --ug-pomegranate-soft: rgba(177, 58, 69, 0.10);
+  --ug-mark: rgba(176, 112, 19, 0.22);
+  --ug-mark-text: #553300;
+  --ug-selection-bg: #9d620e;
+  --ug-selection-text: #fffaf0;
+  --ug-selection-soft: rgba(157, 98, 14, 0.20);
+  --ug-check: #fffaf0;
+
+  /* Structural surfaces: original warm quote, table and code hierarchy */
+  --ug-quote-bg: linear-gradient(to left, rgba(157, 98, 14, 0.12), transparent 72%);
+  --ug-quote-border: #9d620e;
+  --ug-quote-text: #5a5044;
+  --ug-quote-radius: 0.65rem;
+  --ug-table-header-bg: #e8dcc7;
+  --ug-table-header-text: #7c4a06;
+  --ug-table-stripe: #f2e9da;
+  --ug-table-hover: rgba(157, 98, 14, 0.12);
+  --ug-table-border: #d8cbb3;
+  --ug-table-radius: 0.7rem;
+
+  /* Sidebar stays espresso-dark in day mode, echoing Riwaq's contrast */
+  --ug-sidebar-bg: #26221e;
+  --ug-sidebar-active: #191613;
+  --ug-sidebar-hover: #37312a;
+  --ug-sidebar-border: #3d362e;
+  --ug-sidebar-text: #f6efe2;
+  --ug-sidebar-muted: #b9ad9a;
+  --ug-sidebar-accent: #e4bc6d;
+
+  /* Code */
+  --ug-code-bg: #f5ede0;
+  --ug-code-inline-bg: #efe3cf;
+  --ug-code-border: #d8c7aa;
+  --ug-code-text: #2f2a24;
+  --ug-code-inline-text: #7c4a06;
+  --ug-code-comment: #877a67;
+  --ug-code-keyword: #9d620e;
+  --ug-code-string: #48753d;
+  --ug-code-number: #7b4c84;
+  --ug-code-function: #0b6c7a;
+  --ug-code-property: #23607f;
+  --ug-code-variable: #2f2a24;
+  --ug-code-tag: #a13a44;
+  --ug-code-attr: #48753d;
+  --ug-code-operator: #9d620e;
+
+  /* Elevation */
+  --ug-shadow: 0 14px 30px rgba(82, 59, 24, 0.10);
+  --ug-shadow-soft: 0 4px 14px rgba(82, 59, 24, 0.07);
+}
+
+/* Keep the original Day theme's decorative hierarchy on top of shared layout */
+#write h1 {
+  color: var(--ug-accent);
+}
+
+#write h2 {
+  padding-right: 0.68em;
+  padding-bottom: 0;
+  font-size: 1.55rem;
+  border-right: 4px solid var(--ug-accent);
+  border-bottom: 0;
+}
+
+#write h3 {
+  color: var(--ug-accent-strong);
+}
+
+#write blockquote em,
+#write blockquote i {
+  color: var(--ug-accent-strong);
+}
+
+#write .md-fences {
+  border-color: var(--ug-border);
+  border-radius: 0.75rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+#write .md-diagram {
+  border-radius: 0.75rem;
+}
+
+#write th {
+  color: var(--ug-accent-strong);
+  background: var(--ug-surface-2);
+  border-bottom-color: var(--ug-border-strong);
+}
+
+#write hr {
+  position: relative;
+  height: 1.4em;
+  margin: 1.9em 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+}
+
+#write hr::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(to left, transparent, var(--ug-border-strong) 18%, var(--ug-border-strong) 82%, transparent);
+}
+
+#write hr::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--ug-accent);
+  border-radius: 1px;
+  box-shadow: 0 0 0 4px var(--bg-color);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Preserve the original warm print palette */
+@media print {
+  :root {
+    color-scheme: light !important;
+    --ug-bg: #ffffff !important;
+    --ug-bg-elevated: #ffffff !important;
+    --ug-surface: #f6f2ea !important;
+    --ug-surface-2: #efe8dc !important;
+    --ug-border: #d2c6b2 !important;
+    --ug-border-strong: #aa9980 !important;
+    --ug-window-border: #d2c6b2 !important;
+    --ug-text: #221e19 !important;
+    --ug-text-soft: #453d34 !important;
+    --ug-muted: #6c645a !important;
+    --ug-faint: #9b9080 !important;
+    --ug-accent: #85530b !important;
+    --ug-accent-strong: #6c4105 !important;
+    --ug-accent-contrast: #ffffff !important;
+    --ug-accent-soft: #f1e6d2 !important;
+    --ug-emphasis: #0c6661 !important;
+    --ug-teal: #0c6661 !important;
+    --ug-teal-soft: #e2efed !important;
+    --ug-pomegranate: #a53a43 !important;
+    --ug-pomegranate-soft: #f2e2e2 !important;
+    --ug-mark: #eedfbe !important;
+    --ug-mark-text: #3f2a05 !important;
+    --ug-selection-bg: #85530b !important;
+    --ug-selection-text: #ffffff !important;
+    --ug-selection-soft: #eadfcb !important;
+    --ug-check: #fffaf0 !important;
+    --ug-quote-bg: #f6f2ea !important;
+    --ug-quote-border: #85530b !important;
+    --ug-quote-text: #453d34 !important;
+    --ug-quote-radius: 0.65rem !important;
+    --ug-table-header-bg: #efe8dc !important;
+    --ug-table-header-text: #6c4105 !important;
+    --ug-table-stripe: #f6f2ea !important;
+    --ug-table-hover: #f1e6d2 !important;
+    --ug-table-border: #d2c6b2 !important;
+    --ug-table-radius: 0.7rem !important;
+    --ug-code-bg: #f6f2ea !important;
+    --ug-code-inline-bg: #f1e9dc !important;
+    --ug-code-border: #d2c6b2 !important;
+    --ug-code-text: #221e19 !important;
+    --ug-code-inline-text: #6c4105 !important;
+    --ug-code-comment: #6c645a !important;
+    --ug-code-keyword: #85530b !important;
+    --ug-code-string: #3f6b36 !important;
+    --ug-code-number: #6e4378 !important;
+    --ug-code-function: #0a606c !important;
+    --ug-code-property: #1f5975 !important;
+    --ug-code-variable: #221e19 !important;
+    --ug-code-tag: #91343d !important;
+    --ug-code-attr: #3f6b36 !important;
+    --ug-code-operator: #85530b !important;
+    --ug-shadow: none !important;
+    --ug-shadow-soft: none !important;
+  }
+}

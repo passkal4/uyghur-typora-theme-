@@ -1,0 +1,1891 @@
+/*
+  UG (ئۇيغۇر) — Typora RTL Theme for Uyghur
+  ------------------------------------------------------------------
+  GitHub Light file: ug-night.css (select "Ug Night" in Typora)
+  Warm Day file:      ug-day.css (select "Ug Day" in Typora)
+  Fonts:      32 ALKATIP faces in ./fonts/ (30 family names)
+  Inspired by Riwaq by Mohamed Elashri (MIT).
+
+  Design goals for Uyghur Arabic script:
+  - Generous 17px / 1.95 line-height for dots, diacritics and descenders.
+  - No letter-spacing on Arabic text so joining/shaping stays intact.
+  - True RTL lists, task boxes, blockquotes, tables, outline and sidebar.
+  - Mixed-direction isolation for code, math, YAML, URLs and media.
+  - Real bold faces via ALKATIP Basma / Basma Tom instead of fake bold.
+  - Both bundled themes are light; ug-day.css restores the warm-paper palette.
+*/
+
+/* ==========================================================================
+   1. FONTS — every file in ./fonts/ is registered here
+   ========================================================================== */
+
+/* Core reading, heading and UI families */
+@font-face {
+  font-family: "ALKATIP Basma";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Basma.ttf") format("truetype"), local("ALKATIP Basma");
+}
+
+@font-face {
+  font-family: "ALKATIP Basma";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Basma%20Bold.TTF") format("truetype"), local("ALKATIP Basma Bold");
+}
+
+@font-face {
+  font-family: "ALKATIP Basma Tom";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Basma%20Tom.ttf") format("truetype"), local("ALKATIP Basma Tom");
+}
+
+@font-face {
+  font-family: "ALKATIP Basma Tom";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Basma%20Tom%20Bold.TTF") format("truetype"), local("ALKATIP Basma Tom Bold");
+}
+
+@font-face {
+  font-family: "ALKATIP Kitab";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Kitab.ttf") format("truetype"), local("ALKATIP Kitab");
+}
+
+@font-face {
+  font-family: "ALKATIP Kitab Tom";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Kitab%20Tom.ttf") format("truetype"), local("ALKATIP Kitab Tom");
+}
+
+@font-face {
+  font-family: "ALKATIP Kufi";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Kufi.ttf") format("truetype"), local("ALKATIP Kufi");
+}
+
+@font-face {
+  font-family: "ALKATIP UI";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20UI.ttf") format("truetype"), local("ALKATIP UI");
+}
+
+@font-face {
+  font-family: "ALKATIP";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP.ttf") format("truetype"), local("ALKATIP");
+}
+
+/* Newspaper, book and classic text families */
+@font-face {
+  font-family: "ALKATIP Alim";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Alim.ttf") format("truetype"), local("ALKATIP Alim");
+}
+
+@font-face {
+  font-family: "ALKATIP Asliye";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Asliya.TTF") format("truetype"), local("ALKATIP Asliye");
+}
+
+@font-face {
+  font-family: "ALKATIP Esliye";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Esliye.ttf") format("truetype"), local("ALKATIP Esliye");
+}
+
+@font-face {
+  font-family: "ALKATIP Gezit";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Gezit.ttf") format("truetype"), local("ALKATIP Gezit");
+}
+
+@font-face {
+  font-family: "ALKATIP Gezit Tom";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Gezit%20Tom.ttf") format("truetype"), local("ALKATIP Gezit Tom");
+}
+
+@font-face {
+  font-family: "ALKATIP Jornal";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Jornal.TTF") format("truetype"), local("ALKATIP Jornal");
+}
+
+@font-face {
+  font-family: "ALKATIP Jornal Tom";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Jornal%20Tom.TTF") format("truetype"), local("ALKATIP Jornal Tom");
+}
+
+@font-face {
+  font-family: "ALKATIP Jurnal";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Jurnal.ttf") format("truetype"), local("ALKATIP Jurnal");
+}
+
+@font-face {
+  font-family: "ALKATIP Jurnal Tom";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Jurnal%20Tom.ttf") format("truetype"), local("ALKATIP Jurnal Tom");
+}
+
+@font-face {
+  font-family: "ALKATIP Osmaniy";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Osmaniy.ttf") format("truetype"), local("ALKATIP Osmaniy");
+}
+
+@font-face {
+  font-family: "ALKATIP Osmaniy Tom";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Osmaniy%20Tom.ttf") format("truetype"), local("ALKATIP Osmaniy Tom");
+}
+
+@font-face {
+  font-family: "ALKATIP Elipbe";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Elipbe.ttf") format("truetype"), local("ALKATIP Elipbe");
+}
+
+@font-face {
+  font-family: "ALKATIP Elipbe Tom";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Elipbe%20Tom.ttf") format("truetype"), local("ALKATIP Elipbe Tom");
+}
+
+@font-face {
+  font-family: "ALKATIP Tor";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Tor.ttf") format("truetype"), local("ALKATIP Tor");
+}
+
+@font-face {
+  font-family: "ALKATIP Tor Tom";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Tor%20Tom.ttf") format("truetype"), local("ALKATIP Tor Tom");
+}
+
+@font-face {
+  font-family: "ALKATIP Tuz";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Tuz.ttf") format("truetype"), local("ALKATIP Tuz");
+}
+
+@font-face {
+  font-family: "ALKATIP Tuz Tom";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Tuz%20Tom.ttf") format("truetype"), local("ALKATIP Tuz Tom");
+}
+
+/* Calligraphic families */
+@font-face {
+  font-family: "ALKATIP Rukki";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Rukki.ttf") format("truetype"), local("ALKATIP Rukki");
+}
+
+@font-face {
+  font-family: "ALKATIP Talik";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Talik.ttf") format("truetype"), local("ALKATIP Talik");
+}
+
+@font-face {
+  font-family: "ALKATIP Yazma";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Yazma.ttf") format("truetype"), local("ALKATIP Yazma");
+}
+
+@font-face {
+  font-family: "ALKATIP Yazma Tom";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Yazma%20Tom.ttf") format("truetype"), local("ALKATIP Yazma Tom");
+}
+
+/* Special-purpose faces: registered, but kept out of the body fallback stack */
+@font-face {
+  font-family: "ALKATIP Marka";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Marka.ttf") format("truetype"), local("ALKATIP Marka");
+}
+
+@font-face {
+  font-family: "ALKATIP Pinyin";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ALKATIP%20Pinyin.TTF") format("truetype"), local("ALKATIP Pinyin");
+}
+
+/* ==========================================================================
+   2. TOKENS — GitHub Light palette, Typora variables and font stacks
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Core surfaces: GitHub Light neutrals */
+  --ug-bg: #ffffff;
+  --ug-bg-elevated: #ffffff;
+  --ug-surface: #f6f8fa;
+  --ug-surface-2: #eaeef2;
+  --ug-border: #d0d7de;
+  --ug-border-strong: #afb8c1;
+  --ug-window-border: #d0d7de;
+
+  /* Text */
+  --ug-text: #1f2328;
+  --ug-text-soft: #3d444d;
+  --ug-muted: #656d76;
+  --ug-faint: #8c959f;
+
+  /* GitHub semantic accents */
+  --ug-accent: #0969da;
+  --ug-accent-strong: #0550ae;
+  --ug-accent-contrast: #ffffff;
+  --ug-accent-soft: rgba(9, 105, 218, 0.10);
+  --ug-emphasis: #953800;
+  --ug-teal: #1a7f37;
+  --ug-teal-soft: rgba(26, 127, 55, 0.10);
+  --ug-pomegranate: #cf222e;
+  --ug-pomegranate-soft: rgba(207, 34, 46, 0.10);
+  --ug-mark: #fff8c5;
+  --ug-mark-text: #24292f;
+  --ug-selection-bg: #b6e3ff;
+  --ug-selection-text: #1f2328;
+  --ug-selection-soft: rgba(84, 174, 255, 0.24);
+  --ug-check: #ffffff;
+
+  /* Structural surfaces */
+  --ug-quote-bg: transparent;
+  --ug-quote-border: #d0d7de;
+  --ug-quote-text: #59636e;
+  --ug-quote-radius: 0;
+  --ug-table-header-bg: #f6f8fa;
+  --ug-table-header-text: #1f2328;
+  --ug-table-stripe: #f6f8fa;
+  --ug-table-hover: #eef1f4;
+  --ug-table-border: #d0d7de;
+  --ug-table-radius: 0.375rem;
+
+  /* Sidebar: light grey like GitHub's file tree */
+  --ug-sidebar-bg: #f6f8fa;
+  --ug-sidebar-active: #eaeef2;
+  --ug-sidebar-hover: #eaeef2;
+  --ug-sidebar-border: #d0d7de;
+  --ug-sidebar-text: #1f2328;
+  --ug-sidebar-muted: #656d76;
+  --ug-sidebar-accent: #0969da;
+
+  /* GitHub Light syntax colours */
+  --ug-code-bg: #f6f8fa;
+  --ug-code-inline-bg: rgba(175, 184, 193, 0.20);
+  --ug-code-border: #d0d7de;
+  --ug-code-text: #1f2328;
+  --ug-code-inline-text: #1f2328;
+  --ug-code-comment: #6e7781;
+  --ug-code-keyword: #cf222e;
+  --ug-code-string: #0a3069;
+  --ug-code-number: #0550ae;
+  --ug-code-function: #8250df;
+  --ug-code-property: #0550ae;
+  --ug-code-variable: #1f2328;
+  --ug-code-tag: #116329;
+  --ug-code-attr: #0550ae;
+  --ug-code-operator: #cf222e;
+
+  /* Elevation */
+  --ug-shadow: 0 8px 24px rgba(31, 35, 40, 0.08);
+  --ug-shadow-soft: 0 4px 12px rgba(31, 35, 40, 0.06);
+
+  /* Typora core variables */
+  --bg-color: var(--ug-bg);
+  --text-color: var(--ug-text);
+  --md-char-color: var(--ug-faint);
+  --meta-content-color: var(--ug-muted);
+  --link-color: var(--ug-accent);
+  --primary-color: var(--ug-accent);
+  --primary-btn-border-color: var(--ug-accent);
+  --primary-btn-text-color: var(--ug-accent-contrast);
+  --accent-color: var(--ug-surface);
+  --window-border: 1px solid var(--ug-window-border);
+  --active-file-bg-color: var(--ug-sidebar-active);
+  --active-file-text-color: var(--ug-sidebar-text);
+  --active-file-border-color: var(--ug-sidebar-accent);
+  --active-search-item-bg-color: var(--ug-sidebar-hover);
+  --side-bar-bg-color: var(--ug-sidebar-bg);
+  --item-hover-bg-color: var(--ug-sidebar-hover);
+  --item-hover-text-color: var(--ug-sidebar-text);
+  --search-hit-bg-color: var(--ug-accent-soft);
+  --search-select-text-color: var(--ug-selection-text);
+  --search-select-bg-color: var(--ug-selection-bg);
+  --rawblock-edit-panel-bd: var(--ug-border);
+  --monospace: "Cascadia Mono", "SFMono-Regular", "DejaVu Sans Mono", Consolas, "Liberation Mono", Menlo, "Courier New", "ALKATIP Basma", monospace;
+  --megamenu-bg-color: var(--ug-bg);
+  --megamenu-sidebar-bg-color: var(--ug-sidebar-bg);
+  --megamenu-sidebar-hover-bg-color: var(--ug-sidebar-hover);
+  --megamenu-sidebar-active-bg-color: var(--ug-sidebar-active);
+  --megamenu-button-border-color: var(--ug-border-strong);
+  --megamenu-item-hover-bg-color: var(--ug-surface);
+  --megamenu-item-hover-text-color: var(--ug-text);
+  --control-text-color: var(--ug-text);
+  --control-text-hover-color: var(--ug-accent-strong);
+  --button-bg-color: var(--ug-surface);
+  --button-hover-bg-color: var(--ug-surface-2);
+  --blur-text-color: var(--ug-faint);
+  --select-text-bg-color: var(--ug-selection-bg);
+  --select-text-font-color: var(--ug-selection-text);
+
+  /* All 28 text-capable ALKATIP families, used as the universal fallback chain */
+  --ug-font-alkatip-stack:
+    "ALKATIP Basma", "ALKATIP Basma Tom", "ALKATIP Kitab", "ALKATIP Kitab Tom",
+    "ALKATIP UI", "ALKATIP", "ALKATIP Jurnal", "ALKATIP Jurnal Tom",
+    "ALKATIP Jornal", "ALKATIP Jornal Tom", "ALKATIP Gezit", "ALKATIP Gezit Tom",
+    "ALKATIP Tor", "ALKATIP Tor Tom", "ALKATIP Tuz", "ALKATIP Tuz Tom",
+    "ALKATIP Alim", "ALKATIP Asliye", "ALKATIP Esliye",
+    "ALKATIP Osmaniy", "ALKATIP Osmaniy Tom",
+    "ALKATIP Elipbe", "ALKATIP Elipbe Tom",
+    "ALKATIP Kufi", "ALKATIP Rukki", "ALKATIP Talik",
+    "ALKATIP Yazma", "ALKATIP Yazma Tom";
+  --ug-font-body: var(--ug-font-alkatip-stack), "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ug-font-heading: "ALKATIP Basma", "ALKATIP Basma Tom", var(--ug-font-alkatip-stack), "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ug-font-display: "ALKATIP Kufi", "ALKATIP Basma", var(--ug-font-alkatip-stack), "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ug-font-quote: "ALKATIP Kitab", "ALKATIP Osmaniy", "ALKATIP Basma", var(--ug-font-alkatip-stack), "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ug-font-ui: "ALKATIP UI", "ALKATIP Basma", "ALKATIP Kitab", var(--ug-font-alkatip-stack), "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ug-font-calligraphy: "ALKATIP Talik", "ALKATIP Rukki", "ALKATIP Yazma", "ALKATIP Yazma Tom", var(--ug-font-alkatip-stack), "Noto Naskh Arabic", sans-serif;
+  --ug-font-source: "Cascadia Mono", "SFMono-Regular", "DejaVu Sans Mono", Consolas, "Liberation Mono", Menlo, "Courier New", "ALKATIP Basma", monospace;
+}
+
+/* ==========================================================================
+   3. BASE DOCUMENT & TYPOGRAPHY
+   ========================================================================== */
+
+html {
+  background-color: var(--bg-color);
+}
+
+body {
+  font-family: var(--ug-font-body);
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures contextual;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "rlig" 1;
+}
+
+#write {
+  max-width: 760px;
+  width: 88%;
+  font-family: var(--ug-font-body);
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--text-color);
+  direction: rtl;
+  text-align: right;
+  letter-spacing: 0;
+  word-spacing: normal;
+  caret-color: var(--ug-accent);
+}
+
+#write p,
+#write li,
+#write blockquote,
+#write td,
+#write th,
+#write figcaption,
+#write dd,
+#write dt {
+  direction: rtl;
+  text-align: right;
+}
+
+#write p {
+  margin: 0.72em 0;
+  orphans: 3;
+  widows: 3;
+}
+
+#write > :first-child {
+  margin-top: 0;
+}
+
+#write strong,
+#write b {
+  font-weight: 700;
+  color: inherit;
+}
+
+/* ALKATIP has no italic cut; synthetic slant damages Arabic joins.
+   Use a restrained colour emphasis instead of fake oblique. */
+#write em,
+#write i {
+  font-style: normal;
+  color: var(--ug-emphasis);
+}
+
+#write del {
+  color: var(--ug-muted);
+  text-decoration-color: var(--ug-faint);
+}
+
+#write mark {
+  padding: 0.08em 0.28em;
+  color: var(--ug-mark-text);
+  background: var(--ug-mark);
+  border-radius: 0.28rem;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+#write small {
+  font-size: 0.84em;
+  color: var(--ug-text-soft);
+}
+
+#write sup,
+#write sub {
+  position: relative;
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+#write sup {
+  top: -0.45em;
+}
+
+#write sub {
+  bottom: -0.25em;
+}
+
+#write a {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  unicode-bidi: isolate;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+#write a:hover {
+  color: var(--ug-accent-strong);
+  text-decoration-color: currentColor;
+}
+
+/* Headings */
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+  position: relative;
+  font-family: var(--ug-font-heading);
+  color: var(--text-color);
+  direction: rtl;
+  text-align: right;
+  letter-spacing: 0;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "rlig" 1;
+}
+
+#write h1 {
+  margin: 1.15em 0 0.85em;
+  padding-bottom: 0.36em;
+  font-family: var(--ug-font-display);
+  font-size: 2.1rem;
+  font-weight: 400; /* Kufi is already a heavy display face */
+  line-height: 1.55;
+  color: var(--text-color);
+  border-bottom: 1px solid var(--ug-border);
+}
+
+#write h2 {
+  margin: 1.45em 0 0.62em;
+  padding-right: 0;
+  padding-bottom: 0.28em;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--text-color);
+  border-bottom: 1px solid var(--ug-border);
+}
+
+#write h3 {
+  margin: 1.25em 0 0.46em;
+  font-size: 1.27rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--text-color);
+}
+
+#write h4 {
+  margin: 1.1em 0 0.36em;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.75;
+  color: var(--text-color);
+}
+
+#write h5 {
+  margin: 0.95em 0 0.26em;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.8;
+  color: var(--ug-text-soft);
+}
+
+#write h6 {
+  margin: 0.85em 0 0.22em;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--ug-muted);
+}
+
+/* Editor-only heading level labels in the left gutter */
+#write h1::before,
+#write h2::before,
+#write h3::before,
+#write h4::before,
+#write h5::before,
+#write h6::before {
+  position: absolute;
+  top: 0.58em;
+  right: calc(100% + 12px);
+  left: auto;
+  float: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--ug-muted);
+  font-family: var(--ug-font-ui);
+  font-size: 0.68rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+#write h1::before { content: "H1"; }
+#write h2::before { content: "H2"; }
+#write h3::before { content: "H3"; }
+#write h4::before { content: "H4"; }
+#write h5::before { content: "H5"; }
+#write h6::before { content: "H6"; }
+
+#write h1:hover::before,
+#write h2:hover::before,
+#write h3:hover::before,
+#write h4:hover::before,
+#write h5:hover::before,
+#write h6:hover::before {
+  color: var(--ug-accent);
+  opacity: 1;
+}
+
+/* Heading gutter labels belong to the editor only, not HTML/PDF exports */
+.typora-export #write h1::before,
+.typora-export #write h2::before,
+.typora-export #write h3::before,
+.typora-export #write h4::before,
+.typora-export #write h5::before,
+.typora-export #write h6::before {
+  display: none !important;
+}
+
+/* ==========================================================================
+   4. LISTS, TASK LISTS & BLOCKQUOTES (RTL)
+   ========================================================================== */
+
+#write ul,
+#write ol {
+  margin: 0.65em 0;
+  padding-right: 1.75em;
+  padding-left: 0;
+  direction: rtl;
+  text-align: right;
+}
+
+#write ul ul,
+#write ul ol,
+#write ol ul,
+#write ol ol {
+  margin: 0.24em 0;
+  padding-right: 1.55em;
+  padding-left: 0;
+}
+
+#write li {
+  margin: 0.22em 0;
+  padding-right: 0.22em;
+  padding-left: 0;
+}
+
+#write li::marker {
+  color: var(--ug-accent);
+  font-family: var(--ug-font-ui);
+  font-weight: 700;
+}
+
+#write li > p {
+  margin: 0.2em 0;
+}
+
+#write .md-task-list-item {
+  position: relative;
+  list-style-type: none;
+  padding-right: 0.22em;
+  transition: opacity 0.2s ease;
+}
+
+#write .md-task-list-item > input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: 0.47em;
+  right: -1.55rem;
+  left: auto;
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  padding: 0;
+  background: var(--ug-code-bg);
+  border: 1.5px solid var(--ug-border-strong);
+  border-radius: 0.28rem;
+  box-shadow: none;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#write .md-task-list-item > input:hover {
+  border-color: var(--ug-accent);
+  box-shadow: 0 0 0 3px var(--ug-accent-soft);
+}
+
+#write .md-task-list-item > input:focus-visible {
+  border-color: var(--ug-accent);
+  box-shadow: 0 0 0 3px var(--ug-accent-soft);
+}
+
+#write .md-task-list-item > input:checked,
+#write .md-task-list-item > input[checked] {
+  background: var(--ug-accent);
+  border-color: var(--ug-accent);
+}
+
+#write .md-task-list-item > input:checked::after,
+#write .md-task-list-item > input[checked]::after {
+  content: "";
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: 0.26rem;
+  height: 0.48rem;
+  border-right: 2px solid var(--ug-check);
+  border-bottom: 2px solid var(--ug-check);
+  transform: translate(-50%, -56%) rotate(45deg);
+}
+
+#write .md-task-list-item.task-list-done > p {
+  color: var(--ug-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--ug-faint);
+  opacity: 0.76;
+}
+
+#write blockquote {
+  margin: 1.2em 0;
+  padding: 0.82em 1.05em 0.82em 1.1em;
+  font-family: var(--ug-font-quote);
+  font-size: 1.04em;
+  font-weight: 400;
+  line-height: 2;
+  color: var(--ug-quote-text);
+  background: var(--ug-quote-bg);
+  border: 0;
+  border-right: 4px solid var(--ug-quote-border);
+  border-radius: var(--ug-quote-radius);
+}
+
+#write blockquote > :first-child {
+  margin-top: 0;
+}
+
+#write blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+#write blockquote p {
+  margin: 0.32em 0;
+}
+
+#write blockquote p::before {
+  content: none;
+}
+
+#write blockquote em,
+#write blockquote i {
+  color: var(--ug-emphasis);
+}
+
+/* ==========================================================================
+   5. CODE, SYNTAX HIGHLIGHTING, MATH & DIAGRAMS
+   ========================================================================== */
+
+#write code,
+#write tt,
+#write kbd,
+#write samp,
+#write pre,
+#write .md-fences {
+  font-family: var(--monospace);
+}
+
+#write code {
+  padding: 0.08em 0.34em;
+  font-size: 0.86em;
+  color: var(--ug-code-inline-text);
+  background-color: var(--ug-code-inline-bg);
+  border: 1px solid var(--ug-code-border);
+  border-radius: 0.32rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+#write kbd {
+  display: inline-block;
+  padding: 0.06em 0.42em 0.12em;
+  font-size: 0.8em;
+  line-height: 1.5;
+  color: var(--ug-text);
+  background: var(--ug-surface);
+  border: 1px solid var(--ug-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 0.32rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+#write .md-fences {
+  position: relative;
+  width: auto;
+  margin: 1.15em 0;
+  padding: 0.95rem 1.05rem;
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--ug-code-text);
+  background-color: var(--ug-code-bg);
+  border: 1px solid var(--ug-code-border);
+  border-radius: 0.5rem;
+  direction: ltr;
+  text-align: left;
+}
+
+#write .md-fences .CodeMirror,
+#write .md-fences .cm-s-inner {
+  font-family: var(--monospace);
+  line-height: 1.68;
+  color: var(--ug-code-text) !important;
+  background: transparent !important;
+  direction: ltr;
+  text-align: left;
+}
+
+#write .md-fences .CodeMirror-gutters,
+#write .md-fences .cm-s-inner .CodeMirror-gutters {
+  background: transparent !important;
+  border: 0;
+}
+
+#write .md-fences .CodeMirror-lines {
+  padding: 0.15rem 0;
+}
+
+#write .md-fences .CodeMirror-linenumber {
+  padding-right: 0.7em;
+  color: var(--ug-faint) !important;
+}
+
+#write .md-fences .CodeMirror-cursor {
+  border-left: 2px solid var(--ug-accent) !important;
+}
+
+#write .md-fences .CodeMirror-activeline-background {
+  background: var(--ug-accent-soft) !important;
+}
+
+#write .CodeMirror-selected,
+#write .CodeMirror-selectedtext {
+  background: var(--ug-selection-soft) !important;
+  text-shadow: none !important;
+}
+
+#write .CodeMirror-matchingbracket {
+  color: var(--ug-accent) !important;
+  text-decoration: underline;
+}
+
+/* Syntax tokens are palette-driven, so day mode needs no separate code file */
+#write .cm-s-inner span.cm-comment { color: var(--ug-code-comment); }
+#write .cm-s-inner span.cm-keyword,
+#write .cm-s-inner span.cm-operator { color: var(--ug-code-keyword); }
+#write .cm-s-inner span.cm-string,
+#write .cm-s-inner span.cm-string-2 { color: var(--ug-code-string); }
+#write .cm-s-inner span.cm-number,
+#write .cm-s-inner span.cm-atom { color: var(--ug-code-number); }
+#write .cm-s-inner span.cm-def,
+#write .cm-s-inner span.cm-builtin,
+#write .cm-s-inner span.cm-qualifier,
+#write .cm-s-inner span.cm-variable-3,
+#write .cm-s-inner span.cm-type { color: var(--ug-code-function); }
+#write .cm-s-inner span.cm-variable,
+#write .cm-s-inner span.cm-variable-2 { color: var(--ug-code-variable); }
+#write .cm-s-inner span.cm-property { color: var(--ug-code-property); }
+#write .cm-s-inner span.cm-tag { color: var(--ug-code-tag); }
+#write .cm-s-inner span.cm-attribute { color: var(--ug-code-attr); }
+#write .cm-s-inner span.cm-meta { color: var(--ug-text-soft); }
+#write .cm-s-inner span.cm-link { color: var(--ug-teal); }
+#write .cm-s-inner span.cm-error {
+  color: var(--ug-accent-contrast);
+  background: var(--ug-pomegranate);
+}
+
+/* Source-mode editor */
+.cm-s-typora-default .CodeMirror {
+  font-family: var(--ug-font-source);
+  line-height: 1.8;
+  color: var(--text-color);
+  background: var(--bg-color);
+}
+
+.cm-s-typora-default .CodeMirror-gutters {
+  background: var(--bg-color);
+  border-right: 1px solid var(--ug-border);
+}
+
+.cm-s-typora-default .CodeMirror-linenumber {
+  color: var(--ug-faint);
+}
+
+.cm-s-typora-default .cm-header {
+  color: var(--ug-accent);
+  font-weight: 700;
+}
+
+.cm-s-typora-default .cm-link,
+.cm-s-typora-default .cm-url {
+  color: var(--ug-teal);
+}
+
+.cm-s-typora-default .cm-comment,
+.cm-s-typora-default .cm-quote,
+.cm-s-typora-default .cm-hr {
+  color: var(--ug-muted);
+}
+
+/* Math and rendered diagrams always keep LTR internal order */
+#write .md-math-block,
+#write .md-diagram {
+  margin: 1.2em 0;
+  direction: ltr;
+  text-align: center;
+}
+
+#write .md-inline-math {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+#write .md-diagram {
+  padding: 1rem;
+  overflow-x: auto;
+  background: var(--ug-bg-elevated);
+  border: 1px solid var(--ug-border);
+  border-radius: 0.5rem;
+}
+
+/* ==========================================================================
+   6. TABLES (RTL, card-like, responsive)
+   ========================================================================== */
+
+#write table {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.2em 0;
+  font-family: var(--ug-font-ui);
+  font-size: 0.93rem;
+  line-height: 1.8;
+  direction: rtl;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--ug-bg-elevated);
+  border: 1px solid var(--ug-table-border);
+  border-radius: var(--ug-table-radius);
+  overflow: hidden;
+}
+
+#write th,
+#write td {
+  padding: 0.58em 0.82em;
+  text-align: right;
+  vertical-align: top;
+  border: 0;
+  border-bottom: 1px solid var(--ug-table-border);
+}
+
+#write th + th,
+#write td + td {
+  border-right: 1px solid var(--ug-table-border);
+}
+
+#write th {
+  font-family: var(--ug-font-heading);
+  font-weight: 700;
+  color: var(--ug-table-header-text);
+  background: var(--ug-table-header-bg);
+  border-bottom: 1px solid var(--ug-table-border);
+}
+
+#write tbody tr:nth-child(even) {
+  background: var(--ug-table-stripe);
+}
+
+#write tbody tr:hover {
+  background: var(--ug-table-hover);
+}
+
+#write tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Table toolbar */
+.md-table-edit {
+  margin-top: -32px !important;
+  padding: 4px 6px;
+  background: var(--ug-bg-elevated);
+  border: 1px solid var(--ug-border) !important;
+  border-radius: 0.5rem;
+  box-shadow: var(--ug-shadow-soft);
+}
+
+/* Table drag handles */
+.typora-table-drag-area::after {
+  content: "";
+  position: absolute;
+  border: 2px solid var(--ug-accent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#typora-table-row-tracker .typora-table-drag-area::after {
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+#typora-table-col-tracker .typora-table-drag-area::after {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 0;
+  transform: translateY(-50%);
+}
+
+#typora-table-row-tracker .typora-table-drag-area:hover::after,
+#typora-table-col-tracker .typora-table-drag-area:hover::after {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   7. TOC, FOOTNOTES, MEDIA, YAML, RULES, SEARCH & FOCUS MODE
+   ========================================================================== */
+
+#write .md-toc {
+  direction: rtl;
+  text-align: right;
+}
+
+#write span.md-toc-item {
+  font-family: var(--ug-font-ui);
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--link-color);
+}
+
+#write span.md-toc-h1 {
+  font-family: var(--ug-font-display);
+  font-size: 1.22rem;
+  font-weight: 400;
+  color: var(--ug-accent);
+}
+
+#write span.md-toc-h2 {
+  margin-right: 0.9em;
+  margin-left: 0;
+  font-family: var(--ug-font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+#write span.md-toc-h3 {
+  margin-right: 1.8em;
+  margin-left: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+#write span.md-toc-h4 {
+  margin-right: 2.7em;
+  margin-left: 0;
+}
+
+#write span.md-toc-h5 {
+  margin-right: 3.6em;
+  margin-left: 0;
+}
+
+#write span.md-toc-h6 {
+  margin-right: 4.5em;
+  margin-left: 0;
+}
+
+.md-toc-tooltip {
+  z-index: 20;
+  background: var(--ug-bg-elevated);
+  border: 1px solid var(--ug-border);
+  border-radius: 0.45rem;
+  box-shadow: var(--ug-shadow-soft);
+}
+
+#write sup.md-footnote {
+  direction: ltr;
+  unicode-bidi: isolate;
+  padding: 0.04em 0.38em;
+  font-family: var(--ug-font-ui);
+  font-size: 0.74em;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ug-accent-strong);
+  background: var(--ug-accent-soft);
+  border: 1px solid var(--ug-border);
+  border-radius: 0.3rem;
+}
+
+#write .md-def-name {
+  font-family: var(--ug-font-ui);
+  color: var(--ug-accent);
+}
+
+#write .md-def-name::before,
+#write .md-def-name::after {
+  color: var(--ug-muted);
+}
+
+#write .md-def-split {
+  min-width: 1ch;
+}
+
+#write .md-def-footnote {
+  direction: rtl;
+  text-align: right;
+}
+
+#write img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.55rem;
+}
+
+#write .md-image {
+  direction: ltr;
+  text-align: center !important;
+}
+
+#write .md-image > .md-meta {
+  font-family: var(--ug-font-ui);
+  font-size: 0.8em;
+  color: var(--ug-muted);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+#write figure {
+  margin: 1.25em 0;
+  text-align: center;
+}
+
+#write figcaption {
+  margin-top: 0.55em;
+  font-family: var(--ug-font-ui);
+  font-size: 0.86em;
+  color: var(--ug-muted);
+  text-align: center;
+}
+
+#write pre.md-meta-block {
+  margin: 0 0 1.25em;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--monospace);
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--ug-muted);
+  white-space: pre-wrap;
+  background: var(--ug-code-bg);
+  border: 1px solid var(--ug-border);
+  border-radius: 0.65rem;
+  opacity: 1;
+  direction: ltr;
+  text-align: left;
+}
+
+#write hr {
+  height: 1px;
+  margin: 2em 0;
+  overflow: visible;
+  background: var(--ug-border);
+  border: 0;
+}
+
+#write .md-search-hit {
+  background: var(--search-hit-bg-color);
+  border-radius: 0.18em;
+}
+
+#write .md-search-select {
+  padding: 0 1px;
+  color: var(--search-select-text-color);
+  background: var(--search-select-bg-color);
+  border-radius: 0.18em;
+}
+
+.on-focus-mode #write .md-end-block:not(.md-focus):not(.md-focus-container) {
+  opacity: 0.44;
+  transition: opacity 0.25s ease;
+}
+
+.on-focus-mode #write .md-end-block.md-focus,
+.on-focus-mode #write .md-end-block.md-focus-container {
+  opacity: 1;
+}
+
+::selection {
+  color: var(--ug-selection-text);
+  background: var(--ug-selection-bg);
+}
+
+::-moz-selection {
+  color: var(--ug-selection-text);
+  background: var(--ug-selection-bg);
+}
+
+/* ==========================================================================
+   8. SIDEBAR & OUTLINE
+   ========================================================================== */
+
+#typora-sidebar {
+  font-family: var(--ug-font-ui);
+  color: var(--ug-sidebar-text);
+  background: var(--side-bar-bg-color);
+  border-right: 1px solid var(--ug-sidebar-border);
+}
+
+#typora-sidebar,
+#typora-sidebar * {
+  color: var(--ug-sidebar-text);
+}
+
+#typora-sidebar .sidebar-tabs {
+  font-family: var(--ug-font-ui);
+  font-size: 0.9rem;
+  font-weight: 400;
+  border-bottom: 1px solid var(--ug-sidebar-border);
+}
+
+#typora-sidebar .file-list-item-file-name {
+  font-family: var(--ug-font-heading);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.6;
+  direction: rtl;
+  text-align: right;
+}
+
+#typora-sidebar .file-list-item-summary,
+#typora-sidebar .ty-search-item-line {
+  font-family: var(--ug-font-body);
+  font-size: 0.86rem;
+  color: var(--ug-sidebar-muted) !important;
+  direction: rtl;
+  text-align: right;
+}
+
+#typora-sidebar .file-list-item-parent-loc,
+#typora-sidebar .file-list-item-time,
+#typora-sidebar .sidebar-footer-item {
+  font-size: 0.8rem;
+  color: var(--ug-sidebar-muted) !important;
+}
+
+#typora-sidebar input[type="text"],
+#typora-sidebar input[type="search"],
+#file-library-search-input,
+input.file-list-item-file-name,
+input.file-tree-rename-input {
+  color: var(--ug-sidebar-text);
+  background: var(--ug-sidebar-active);
+  border: 1px solid var(--ug-sidebar-border);
+  border-radius: 0.5rem;
+}
+
+#typora-sidebar input::placeholder {
+  color: var(--ug-sidebar-muted);
+}
+
+#typora-sidebar input:focus {
+  border-color: var(--ug-sidebar-accent);
+  box-shadow: 0 0 0 2px var(--ug-accent-soft);
+  outline: none;
+}
+
+#file-library-search .file-list-item-file-name {
+  font-size: 1rem;
+}
+
+#file-library-search .ty-search-item.active,
+#typora-sidebar .ty-search-item.active {
+  background: var(--active-search-item-bg-color);
+  border-radius: 0.45rem;
+}
+
+#typora-sidebar .ty-file-search-match-text,
+#typora-sidebar .ty-outline-hit {
+  color: var(--ug-sidebar-accent) !important;
+  font-weight: 700;
+  background: transparent;
+}
+
+#outline-content {
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.outline-item {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--ug-font-ui);
+}
+
+.outline-title-wrapper {
+  font-family: var(--ug-font-heading);
+  font-weight: 700;
+}
+
+#outline-content .outline-h1 > .outline-item,
+.outline-item-wrapper.outline-h1 > .outline-item {
+  font-family: var(--ug-font-display);
+  font-weight: 400;
+}
+
+.outline-h2,
+.outline-h3,
+.outline-h4,
+.outline-h5,
+.outline-h6 {
+  margin-right: 10px !important;
+  margin-left: 0 !important;
+}
+
+.file-library-node,
+.file-library-node .file-node-background {
+  transition: background 0.2s ease;
+}
+
+.file-tree-node.file-library-file-node:not(.active):hover .file-node-background,
+.file-list-item.file-library-node:not(.active):hover {
+  background: var(--item-hover-bg-color);
+}
+
+.file-tree-node.file-library-file-node.active .file-node-background,
+.file-list-item.file-library-node.active {
+  background: var(--active-file-bg-color);
+  border-right: 4px solid var(--active-file-border-color);
+  border-left: none;
+}
+
+/* Typewriter / title update should not blink */
+.blink-area {
+  animation: none;
+}
+
+#ty-sidebar-footer {
+  border-top: 1px solid var(--ug-sidebar-border);
+}
+
+.sidebar-footer-item {
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-footer-item:hover {
+  color: var(--ug-sidebar-accent) !important;
+  background: var(--ug-sidebar-hover);
+}
+
+/* ==========================================================================
+   9. MENUS, WINDOWS UNIBODY & MEGAMENU
+   ========================================================================== */
+
+ul.dropdown-menu {
+  color: var(--ug-text);
+  background: var(--ug-bg-elevated);
+  border: 1px solid var(--ug-border);
+  border-radius: 0.55rem;
+  box-shadow: var(--ug-shadow);
+  font-family: var(--ug-font-ui);
+}
+
+ul.dropdown-menu > li > a {
+  color: var(--ug-text);
+}
+
+ul.dropdown-menu li.active a,
+ul.dropdown-menu li.has-extra-menu.active a,
+ul.dropdown-menu li.has-btn-submenu a.menu-style-btn.active,
+ul.dropdown-menu li > a:hover,
+#footer-word-count-info .ty-footer-word-count-all tr:hover,
+#ty-spell-check-dict-missing-menu li:hover,
+.ty-spell-check-panel-item.ty-active,
+.ty-spell-check-panel-item:hover {
+  color: var(--ug-accent-strong) !important;
+  background: var(--ug-surface-2) !important;
+}
+
+footer.ty-footer {
+  color: var(--ug-muted);
+  background: var(--bg-color);
+  border-top: 1px solid var(--ug-border);
+}
+
+.footer-item {
+  color: var(--ug-muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.footer-item:hover {
+  color: var(--ug-accent-strong) !important;
+  background: var(--ug-surface) !important;
+}
+
+.form-control {
+  color: var(--ug-text);
+  background: var(--ug-bg-elevated);
+  border-color: var(--ug-border);
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 2px var(--primary-color);
+}
+
+.megamenu-opened header {
+  background-image: none;
+}
+
+#top-titlebar,
+#top-titlebar * {
+  color: inherit;
+}
+
+#megamenu-content {
+  padding-top: 28px;
+  font-family: var(--ug-font-ui);
+  color: var(--text-color);
+  background: var(--megamenu-bg-color);
+}
+
+#megamenu-content h1,
+#megamenu-content h2,
+#megamenu-content h3 {
+  font-family: var(--ug-font-heading);
+  color: var(--ug-accent);
+}
+
+#megamenu-content a {
+  color: var(--link-color);
+}
+
+.megamenu-menu-panel:not(:first-of-type) {
+  margin-top: 48px;
+}
+
+#megamenu-content .long-btn,
+#recent-file-panel-action-btn {
+  color: var(--text-color);
+  background: transparent;
+  border-color: var(--megamenu-button-border-color);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+#megamenu-content .long-btn:hover,
+#recent-file-panel-action-btn:hover {
+  color: var(--megamenu-item-hover-text-color) !important;
+  background: var(--megamenu-item-hover-bg-color);
+  border-color: var(--primary-color);
+}
+
+#recent-document-table {
+  background: transparent;
+  border: 1px solid var(--ug-border);
+}
+
+#recent-file-panel tbody tr:nth-child(2n-1) {
+  background-color: transparent;
+}
+
+#recent-file-panel tbody tr:nth-child(2n) {
+  background-color: var(--ug-surface);
+}
+
+#recent-file-panel tbody tr:hover {
+  background-color: var(--ug-surface-2) !important;
+}
+
+#recent-file-panel tbody tr:hover td:nth-child(1) {
+  color: var(--ug-accent-strong);
+}
+
+#megamenu-menu-sidebar {
+  color: var(--ug-sidebar-text);
+  background: var(--megamenu-sidebar-bg-color);
+}
+
+#megamenu-menu-sidebar,
+#megamenu-menu-sidebar a,
+.megamenu-menu-list li:not(.saved) a:not(.active):hover,
+.megamenu-menu-list li a.active {
+  color: var(--ug-sidebar-text) !important;
+}
+
+.megamenu-menu-header,
+.megamenu-menu-list li:not(.saved) a {
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.megamenu-menu-header {
+  border-bottom: 1px solid var(--ug-sidebar-border);
+}
+
+.megamenu-menu-header:hover,
+.megamenu-menu-list li:not(.saved) a:not(.active):hover {
+  background: var(--megamenu-sidebar-hover-bg-color);
+}
+
+.megamenu-menu-list li a.active {
+  background: var(--megamenu-sidebar-active-bg-color) !important;
+  border-right: 3px solid var(--ug-sidebar-accent);
+}
+
+#m-saved {
+  color: inherit;
+  background: inherit;
+}
+
+#megamenu-menu-list {
+  margin: 0;
+}
+
+.theme-preview-div {
+  border-radius: 0.5rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-preview-div:hover {
+  border: 4px solid var(--ug-border-strong);
+}
+
+.theme-preview-div.active,
+.theme-preview-div.active:hover {
+  border: 4px solid var(--primary-color);
+}
+
+.theme-preview-div.active i {
+  color: var(--primary-color);
+}
+
+/* ==========================================================================
+   10. FONT UTILITY CLASSES — use every ALKATIP face in Markdown
+   Example: <span class="ug-font-talik">ئۇيغۇرچە</span>
+   ========================================================================== */
+
+.ug-font-alim { font-family: "ALKATIP Alim" !important; }
+.ug-font-asliye { font-family: "ALKATIP Asliye" !important; }
+.ug-font-basma { font-family: "ALKATIP Basma" !important; }
+.ug-font-basma-tom { font-family: "ALKATIP Basma Tom" !important; }
+.ug-font-elipbe { font-family: "ALKATIP Elipbe" !important; }
+.ug-font-elipbe-tom { font-family: "ALKATIP Elipbe Tom" !important; }
+.ug-font-esliye { font-family: "ALKATIP Esliye" !important; }
+.ug-font-gezit { font-family: "ALKATIP Gezit" !important; }
+.ug-font-gezit-tom { font-family: "ALKATIP Gezit Tom" !important; }
+.ug-font-jornal { font-family: "ALKATIP Jornal" !important; }
+.ug-font-jornal-tom { font-family: "ALKATIP Jornal Tom" !important; }
+.ug-font-jurnal { font-family: "ALKATIP Jurnal" !important; }
+.ug-font-jurnal-tom { font-family: "ALKATIP Jurnal Tom" !important; }
+.ug-font-kitab { font-family: "ALKATIP Kitab" !important; }
+.ug-font-kitab-tom { font-family: "ALKATIP Kitab Tom" !important; }
+.ug-font-kufi { font-family: "ALKATIP Kufi" !important; }
+.ug-font-osmaniy { font-family: "ALKATIP Osmaniy" !important; }
+.ug-font-osmaniy-tom { font-family: "ALKATIP Osmaniy Tom" !important; }
+.ug-font-rukki { font-family: "ALKATIP Rukki" !important; }
+.ug-font-talik { font-family: "ALKATIP Talik" !important; }
+.ug-font-tor { font-family: "ALKATIP Tor" !important; }
+.ug-font-tor-tom { font-family: "ALKATIP Tor Tom" !important; }
+.ug-font-tuz { font-family: "ALKATIP Tuz" !important; }
+.ug-font-tuz-tom { font-family: "ALKATIP Tuz Tom" !important; }
+.ug-font-ui { font-family: "ALKATIP UI" !important; }
+.ug-font-yazma { font-family: "ALKATIP Yazma" !important; }
+.ug-font-yazma-tom { font-family: "ALKATIP Yazma Tom" !important; }
+.ug-font-alkatip { font-family: "ALKATIP" !important; }
+
+/* Ornament glyph font: maps letter codepoints to decorative motifs */
+.ug-font-marka {
+  font-family: "ALKATIP Marka" !important;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+/* Latin / Pinyin transliteration subset only (no Uyghur or digit glyphs) */
+.ug-font-pinyin {
+  font-family: "ALKATIP Pinyin" !important;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+/* ==========================================================================
+   11. RESPONSIVE & ACCESSIBILITY
+   ========================================================================== */
+
+@media screen and (max-width: 700px) {
+  body,
+  #write {
+    font-size: 16.5px;
+  }
+
+  #write {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 1.1rem;
+    padding-left: 1.1rem;
+    box-sizing: border-box;
+  }
+
+  #write h1 {
+    font-size: 1.78rem;
+  }
+
+  #write h2 {
+    font-size: 1.38rem;
+  }
+
+  #write h3 {
+    font-size: 1.18rem;
+  }
+
+  #write h1::before,
+  #write h2::before,
+  #write h3::before,
+  #write h4::before,
+  #write h5::before,
+  #write h6::before {
+    display: none;
+  }
+
+  #write blockquote {
+    padding: 0.7em 0.85em;
+  }
+
+  #write .md-fences {
+    padding: 0.8rem 0.75rem;
+    font-size: 0.84rem;
+  }
+
+  #write table {
+    font-size: 0.86rem;
+  }
+
+  #write th,
+  #write td {
+    padding: 0.46em 0.55em;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  body,
+  #write {
+    font-size: 16px;
+  }
+
+  #write h1 {
+    font-size: 1.58rem;
+  }
+
+  #write h2 {
+    font-size: 1.28rem;
+  }
+
+  #write .md-task-list-item > input {
+    right: -1.42rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   12. PRINT / PDF — always light, compact and colour-accurate
+   ========================================================================== */
+
+@page {
+  size: auto;
+  margin: 18mm 16mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light !important;
+    --ug-bg: #ffffff !important;
+    --ug-bg-elevated: #ffffff !important;
+    --ug-surface: #f6f8fa !important;
+    --ug-surface-2: #eaeef2 !important;
+    --ug-border: #d0d7de !important;
+    --ug-border-strong: #afb8c1 !important;
+    --ug-window-border: #d0d7de !important;
+    --ug-text: #1f2328 !important;
+    --ug-text-soft: #3d444d !important;
+    --ug-muted: #656d76 !important;
+    --ug-faint: #8c959f !important;
+    --ug-accent: #0969da !important;
+    --ug-accent-strong: #0550ae !important;
+    --ug-accent-contrast: #ffffff !important;
+    --ug-accent-soft: #ddf4ff !important;
+    --ug-emphasis: #953800 !important;
+    --ug-teal: #1a7f37 !important;
+    --ug-teal-soft: #dafbe1 !important;
+    --ug-pomegranate: #cf222e !important;
+    --ug-pomegranate-soft: #ffebe9 !important;
+    --ug-mark: #fff8c5 !important;
+    --ug-mark-text: #24292f !important;
+    --ug-selection-bg: #b6e3ff !important;
+    --ug-selection-text: #1f2328 !important;
+    --ug-selection-soft: #b6e3ff !important;
+    --ug-check: #ffffff !important;
+    --ug-quote-bg: #ffffff !important;
+    --ug-quote-border: #d0d7de !important;
+    --ug-quote-text: #656d76 !important;
+    --ug-quote-radius: 0 !important;
+    --ug-table-header-bg: #f6f8fa !important;
+    --ug-table-header-text: #1f2328 !important;
+    --ug-table-stripe: #f6f8fa !important;
+    --ug-table-hover: #f6f8fa !important;
+    --ug-table-border: #d0d7de !important;
+    --ug-table-radius: 0.375rem !important;
+    --ug-code-bg: #f6f8fa !important;
+    --ug-code-inline-bg: #eff1f3 !important;
+    --ug-code-border: #d0d7de !important;
+    --ug-code-text: #1f2328 !important;
+    --ug-code-inline-text: #1f2328 !important;
+    --ug-code-comment: #6e7781 !important;
+    --ug-code-keyword: #cf222e !important;
+    --ug-code-string: #0a3069 !important;
+    --ug-code-number: #0550ae !important;
+    --ug-code-function: #8250df !important;
+    --ug-code-property: #0550ae !important;
+    --ug-code-variable: #1f2328 !important;
+    --ug-code-tag: #116329 !important;
+    --ug-code-attr: #0550ae !important;
+    --ug-code-operator: #cf222e !important;
+    --ug-shadow: none !important;
+    --ug-shadow-soft: none !important;
+  }
+
+  html,
+  body {
+    color: var(--ug-text) !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #typora-sidebar,
+  .typora-export-sidebar,
+  footer.ty-footer,
+  .md-toc-tooltip,
+  .md-rawblock-tooltip,
+  .md-table-edit {
+    display: none !important;
+  }
+
+  #write {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 12pt;
+    line-height: 1.9;
+  }
+
+  #write h1::before,
+  #write h2::before,
+  #write h3::before,
+  #write h4::before,
+  #write h5::before,
+  #write h6::before {
+    display: none !important;
+  }
+
+  #write a {
+    color: var(--ug-accent) !important;
+    text-decoration: underline !important;
+  }
+
+  #write pre.md-meta-block {
+    display: none !important;
+  }
+
+  #write blockquote {
+    background: var(--ug-quote-bg) !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #write mark {
+    color: var(--ug-mark-text) !important;
+    background: var(--ug-mark) !important;
+  }
+
+  #write img,
+  #write .md-diagram,
+  #write table,
+  #write .md-fences {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  #write .md-fences {
+    white-space: pre-wrap;
+    background: var(--ug-code-bg) !important;
+    border-color: var(--ug-code-border) !important;
+  }
+
+  #write .md-fences .CodeMirror-gutters {
+    display: none !important;
+  }
+
+  #write .md-fences .CodeMirror-scroll {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #write table {
+    overflow: visible;
+  }
+
+  #write tr,
+  #write th,
+  #write td {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #write th {
+    background: var(--ug-table-header-bg) !important;
+  }
+
+  #write tbody tr:nth-child(even) {
+    background: var(--ug-table-stripe) !important;
+  }
+
+  .on-focus-mode #write .md-end-block:not(.md-focus):not(.md-focus-container) {
+    opacity: 1 !important;
+  }
+}
